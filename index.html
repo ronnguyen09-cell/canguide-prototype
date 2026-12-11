@@ -861,7 +861,7 @@ const TOPICS = [
     {
         id: "t2dm",
         title: "Type 2 diabetes",
-        aliases: ["T2DM", "diabetes", "metformin", "SGLT2", "GLP-1", "semaglutide", "Ozempic", "empagliflozin", "Jardiance", "dapagliflozin", "A1C", "insulin", "glargine", "CANRISK"],
+        aliases: ["T2DM", "diabetes", "metformin", "SGLT2", "GLP-1", "semaglutide", "Ozempic", "empagliflozin", "Jardiance", "dapagliflozin", "A1C", "insulin", "glargine", "CANRISK", "DPP-4", "linagliptin", "Trajenta", "sitagliptin", "Januvia"],
         category: "Endocrine",
         verified: true,
         reviewedBy: "2026-10-26",
@@ -883,7 +883,7 @@ const TOPICS = [
             "Targets | A1C: ;; **≤ 7.0%** for most ;; **≤ 6.5%** if hypoglycemia risk is low, to cut CKD and retinopathy risk ;; **7.1–8.5%** if frail, dementia, recurrent severe lows or limited life expectancy (7.1–8.0% if functionally dependent)",
             "Start | Lifestyle for everyone. **Metformin first**. A1C **more than 1.5% above target** → start two agents. Metabolic decompensation or severe symptoms → **insulin first**",
             "Cardiorenal | Regardless of A1C: ;; **High CV risk:** GLP-1 (semaglutide SC) and/or SGLT2i (empagliflozin, canagliflozin) ;; **Heart failure, any EF:** dapagliflozin or empagliflozin ;; **CKD:** canagliflozin, dapagliflozin or empagliflozin",
-            "Intensify | Reach target within **3–6 months**. First check adherence, cost and precipitants (infection, ischemia, drugs). Review CV and kidney status **yearly**",
+            "Intensify | Reach target within **3–6 months**. First check adherence, cost and precipitants (infection, ischemia, drugs). No cardiorenal indication, or SGLT2i or GLP-1 unsuitable: a DPP-4 inhibitor is an oral, weight-neutral option with low hypoglycemia risk, modest A1C lowering and no cardiorenal benefit; never with a GLP-1. Review CV and kidney status **yearly**",
             "Insulin | Step by step: ;; **Basal** once daily, long-acting analogue over NPH, titrated to fasting glucose 4.0–7.0 mmol/L ;; **Keep** the GLP-1 and/or SGLT2i ;; Still above target: **bolus** is the next step; **stop sulfonylureas** when it starts",
             "Eyes and feet | From diagnosis: ;; **Eyes:** optometrist or ophthalmologist exam every **1–2 years** if no retinopathy ;; **Feet:** **yearly** 10 g monofilament or 128 Hz tuning fork on both great toes, plus skin, pulses and deformity; more often if high risk",
             "Kidneys | **ACR and eGFR yearly** from diagnosis. ACR **≥ 2.0 mg/mmol** is abnormal in diabetes (KDIGO uses 3). **ACEi or ARB**, never both. Refer if **5-year kidney failure risk ≥ 5%** (KFRE, see Tools)",
@@ -909,6 +909,12 @@ const TOPICS = [
                 dose: "0.25 mg weekly for 4 weeks, then 0.5 mg weekly; if needed 1 mg, then 2 mg, at least 4 weeks apart (max 2 mg)",
                 adjustment: "Dulaglutide and liraglutide also have proven CV benefit. Semaglutide 1 mg weekly cut kidney outcomes at eGFR 25–75 with albuminuria (FLOW). No renal dose change; caution in kidney failure. Lower sulfonylurea or insulin when adding.",
                 src: "Ozempic product monograph",
+            },
+            {
+                name: "DPP-4 inhibitors — linagliptin, sitagliptin",
+                dose: "Linagliptin 5 mg daily. Sitagliptin 100 mg daily",
+                adjustment: "Linagliptin: no renal dose change; caution in end-stage kidney disease or dialysis. Sitagliptin: eGFR 30–44, 50 mg daily; eGFR < 30 or dialysis, 25 mg daily. Do not combine with a GLP-1. Saxagliptin: caution in heart failure.",
+                src: "Diabetes Canada Ch. 13 (2024); Trajenta product monograph (2021); Januvia product monograph (2024)",
             },
             {
                 name: "Basal insulin — long-acting analogue",
