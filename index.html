@@ -6935,7 +6935,7 @@ const AMOX_IND = {
     aom: { name: "Ear (AOM)", topic: "aom", regs: [
         { label: "75–90 mg/kg/day, BID", rate: [75, 90], n: 2 },
         { label: "45–60 mg/kg/day, TID", rate: [45, 60], n: 3 },
-    ], capText: "no maximum is printed" },
+    ], capDay: 4000, capText: "no maximum is printed", capCalc: { capped: "CPS prints no maximum, so the calculator stops at 4000 mg/day, based on the AAP acute otitis media maximum.", hint: "Calculator cap: 4000 mg/day, not reached. CPS prints no maximum." } },
     cap: { name: "Pneumonia", topic: "cap-child", regs: [
         { label: "40–90 mg/kg/day, TID", rate: [40, 90], n: 3 },
     ], capDay: 4000, capText: "max 4000 mg/day" },
@@ -6978,8 +6978,8 @@ function AmoxKg({ topicId }) {
                 React.createElement("span", { className: "calc-num" }, mg(res.dose)),
                 React.createElement("span", { className: "calc-band" }, "mg per dose, " + res.n + (res.n === 1 ? " dose" : " doses") + " a day")),
             React.createElement("p", { className: "calc-note" }, mg(res.day) + " mg per day (" + (R.rate[0] === R.rate[1] ? R.label : rate + " mg/kg/day, " + (res.n === 2 ? "divided BID" : "divided TID")) + ")"),
-            res.capped && React.createElement("p", { className: "calc-note" }, React.createElement("b", null, "Capped: "), "the printed maximum (" + I.capText + ") is limiting the dose. Uncapped it would be " + mg(rate * w / R.n) + " mg per dose, " + mg(rate * w) + " mg per day."),
-            !res.capped && I.capText && React.createElement("p", { className: "calc-hint" }, "Printed cap: " + I.capText + " — not reached."),
+            res.capped && React.createElement("p", { className: "calc-note" }, React.createElement("b", null, "Capped: "), (I.capCalc ? I.capCalc.capped : "the printed maximum (" + I.capText + ") is limiting the dose.") + " Uncapped it would be " + mg(rate * w / R.n) + " mg per dose, " + mg(rate * w) + " mg per day."),
+            !res.capped && I.capText && React.createElement("p", { className: "calc-hint" }, (I.capCalc ? I.capCalc.hint : "Printed cap: " + I.capText + " — not reached.")),
             React.createElement("ul", { className: "rules" },
                 React.createElement("li", null, React.createElement("b", null, "200 mg/5 mL"), React.createElement("span", null, ml(res.dose, 200) + " mL per dose")),
                 React.createElement("li", null, React.createElement("b", null, "400 mg/5 mL"), React.createElement("span", null, ml(res.dose, 400) + " mL per dose"))),
